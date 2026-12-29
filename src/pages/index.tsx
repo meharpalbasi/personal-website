@@ -10,6 +10,7 @@ import { SocialLink } from '../components/SocialLink';
 import { NotePreview } from '../components/notes/NotePreview';
 import { About, Name, SocialMedia } from '../data/lifeApi';
 import { Note, notesApi } from '../lib/notesApi';
+import { ogImage } from '../lib/ogImage';
 
 const seoTitle = 'Meharpal Basi';
 const seoDescription =
@@ -62,7 +63,7 @@ export default function Home({ latestNotes }: Props) {
         openGraph={{
           images: [
             {
-              url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}&description=${seoDescription}`,
+              url: ogImage('home'),
             },
           ],
         }}
@@ -113,6 +114,5 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 
   return {
     props: { latestNotes },
-    revalidate: 10,
   };
 };

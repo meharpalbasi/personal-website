@@ -4,7 +4,10 @@ import { NextSeo } from 'next-seo';
 import { Badge } from '../../components/Badge';
 import { PageLayout } from '../../components/PageLayout';
 import { NotePreview } from '../../components/notes/NotePreview';
+import { writeBuildFile } from '../../lib/buildFiles';
 import { Note, notesApi } from '../../lib/notesApi';
+import { ogImage } from '../../lib/ogImage';
+import { rssFeed } from '../../lib/rss';
 
 const seoTitle = 'Notes';
 const seoDescription =
@@ -23,7 +26,7 @@ export default function Notes({ notes, tags }: Props) {
         description={seoDescription}
         canonical={`${process.env.NEXT_PUBLIC_URL}/notes`}
         openGraph={{
-          images: [{ url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}` }],
+          images: [{ url: ogImage('notes') }],
         }}
       />
       <PageLayout
@@ -53,12 +56,12 @@ export default function Notes({ notes, tags }: Props) {
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
   const notes = await notesApi.getNotes('desc');
+  await writeBuildFile('rss.xml', rssFeed(notes));
 
   return {
     props: {
       notes,
       tags: Array.from(new Set(notes.map((post) => post.tags).flat())),
     },
-    revalidate: 10,
   };
 };

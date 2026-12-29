@@ -1,0 +1,3 @@
+/blog /notes 308
+/blog/* /notes/:splat 308
+/api/rss.xml /rss.xml 308

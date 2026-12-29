@@ -4,6 +4,7 @@ import { NextSeo } from 'next-seo';
 import { PageLayout } from '../components/PageLayout';
 import { ProjectCard } from '../components/ProjectCard';
 import { MyCurrentProjects, MyPastProjects } from '../data/lifeApi';
+import { ogImage } from '../lib/ogImage';
 import { ANIMATION_FROM_PROPS, ANIMATION_TO_PROPS } from '../lib/animation';
 
 const seoTitle = 'Creating';
@@ -21,7 +22,7 @@ export default function Creating() {
         openGraph={{
           images: [
             {
-              url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}&description=${seoDescription}`,
+              url: ogImage('creating'),
             },
           ],
         }}

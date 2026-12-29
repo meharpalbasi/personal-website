@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next",
+    "prebuild": "rm -rf .build-files",
     "build": "next build",
-    "postbuild": "next-sitemap",
-    "start": "next start",
+    "postbuild": "next-sitemap && node scripts/postbuild.mjs",
     "lint": "next lint",
     "format": "prettier --write ./src/**/*.{js,jsx,ts,tsx}",
     "typecheck": "tsc"
@@ -17,7 +17,6 @@
     "@notionhq/client": "^2.2.3",
     "@tailwindcss/typography": "^0.5.7",
     "@types/prismjs": "^1.26.0",
-    "@vercel/analytics": "^1.0.2",
     "@vercel/og": "^0.5.17",
     "classnames": "^2.3.1",
     "clsx": "^2.0.0",

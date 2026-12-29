@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://www.meharpalbasi.com
-
-# Sitemaps
-Sitemap: https://www.meharpalbasi.com/sitemap.xml
