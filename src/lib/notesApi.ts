@@ -4,6 +4,8 @@ import { BlockObjectResponse, PageObjectResponse } from '@notionhq/client/build/
 import { compareAsc, compareDesc } from 'date-fns';
 import { getPlaiceholder } from 'plaiceholder';
 
+import { copyNotionFile } from './buildFiles';
+
 const notion = new Client({
   auth: process.env.NOTION_TOKEN,
 });
@@ -24,6 +26,23 @@ export type Note = {
 
 const noop = async (block: BlockObjectResponse) => block;
 
+/** Points a file uploaded to Notion at our own copy of it. Links to other sites stay as they are. */
+const keepOwnCopy = async (id: string, contents: any, data?: Buffer) => {
+  if (contents.type !== 'file' || process.env.NODE_ENV !== 'production') return;
+
+  const { url } = contents.file;
+  contents.file.url = await copyNotionFile(id, url, data ?? (await download(url)));
+};
+
+const download = async (url: string) => {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Could not download a file from a note: ${res.status}`);
+  }
+
+  return Buffer.from(await res.arrayBuffer());
+};
+
 /**
  * Union type of all block types
  * @see https://developers.notion.com/reference/block
@@ -38,7 +57,11 @@ const BlockTypeTransformLookup: Record<
   BlockType,
   (block: BlockObjectResponse) => Promise<BlockObjectResponse>
 > = {
-  file: noop,
+  file: async (block: any) => {
+    await keepOwnCopy(block.id, block.file);
+
+    return block;
+  },
   paragraph: noop,
   heading_1: noop,
   heading_2: noop,
@@ -67,15 +90,14 @@ const BlockTypeTransformLookup: Record<
   bookmark: noop,
   image: async (block: any) => {
     const contents = block[block.type];
-    const buffer = await fetch(contents[contents.type].url).then(async (res) =>
-      Buffer.from(await res.arrayBuffer()),
-    );
+    const buffer = await download(contents[contents.type].url);
     const {
       base64,
       metadata: { height, width },
     } = await getPlaiceholder(buffer, { size: 64 });
     block.image['size'] = { height, width };
     block.image['placeholder'] = base64;
+    await keepOwnCopy(block.id, contents, buffer);
 
     return block;
   },

@@ -20,6 +20,7 @@ import {
   SocialMedia,
   VideosWorthWatching,
 } from '../data/lifeApi';
+import { ogImage } from '../lib/ogImage';
 
 const seoTitle = `About`;
 const seoDescription = `A few words about myself.`;
@@ -36,7 +37,7 @@ export default function AboutMe() {
         openGraph={{
           images: [
             {
-              url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}&description=${seoDescription}`,
+              url: ogImage('about'),
             },
           ],
         }}

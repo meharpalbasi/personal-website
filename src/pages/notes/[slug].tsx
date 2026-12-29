@@ -7,6 +7,7 @@ import { XIcon } from '../../components/icons/XIcon';
 import { NoteLayout } from '../../components/notes/NoteLayout';
 import { NotionBlockRenderer } from '../../components/notion/NotionBlockRenderer';
 import { Note as NoteType, notesApi } from '../../lib/notesApi';
+import { ogImage } from '../../lib/ogImage';
 
 type Props = {
   note: NoteType;
@@ -19,7 +20,7 @@ export default function Note({
   previousPathname,
 }: Props & { previousPathname: string }) {
   const url = `${process.env.NEXT_PUBLIC_URL}/notes/${slug}`;
-  const openGraphImageUrl = `${process.env.NEXT_PUBLIC_URL}/api/og?title=${title}&description=${description}`;
+  const openGraphImageUrl = ogImage(`notes/${slug}`);
 
   useEffect(() => {
     Prism.highlightAll();
@@ -87,7 +88,6 @@ export const getStaticProps: GetStaticProps<Props, { slug: string }> = async (co
       note,
       noteContent,
     },
-    revalidate: 10,
   };
 };
 
@@ -96,6 +96,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   return {
     paths: posts.map((post) => ({ params: { slug: post.slug } })),
-    fallback: 'blocking',
+    fallback: false,
   };
 };

@@ -5,6 +5,7 @@ import React from 'react';
 import { PageLayout } from '../../components/PageLayout';
 import { NotePreview } from '../../components/notes/NotePreview';
 import { Note, notesApi } from '../../lib/notesApi';
+import { ogImage } from '../../lib/ogImage';
 
 const seoTitle = 'Tags';
 const seoDescription = 'All of my blog posts tagged with ';
@@ -19,12 +20,12 @@ export default function Tag({ tag, relatedNotes }: Props) {
     <>
       <NextSeo
         title={seoTitle}
-        description={`${seoDescription}#${tag}}`}
+        description={`${seoDescription}#${tag}`}
         canonical={`${process.env.NEXT_PUBLIC_URL}/tags/${tag}`}
         openGraph={{
           images: [
             {
-              url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}&description=${seoDescription}`,
+              url: ogImage(`tags/${tag}`),
             },
           ],
         }}
@@ -57,7 +58,6 @@ export const getStaticProps: GetStaticProps<Props, { tag: string }> = async (con
       relatedNotes,
       tag,
     },
-    revalidate: 10,
   };
 };
 
@@ -68,6 +68,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
     paths: tags.map((tag) => ({
       params: { tag },
     })),
-    fallback: 'blocking',
+    fallback: false,
   };
 };

@@ -4,6 +4,7 @@ import { PageLayout } from '../components/PageLayout';
 import { Tool } from '../components/tools/Tool';
 import { ToolsSection } from '../components/tools/ToolsSection';
 import { Tools } from '../data/lifeApi';
+import { ogImage } from '../lib/ogImage';
 
 const seoTitle = 'Uses';
 const seoDescription = 'Software I use, gadgets I love, and other things I recommend.';
@@ -18,7 +19,7 @@ export default function Uses() {
         openGraph={{
           images: [
             {
-              url: `${process.env.NEXT_PUBLIC_URL}/api/og?title=${seoTitle}&description=${seoDescription}`,
+              url: ogImage('uses'),
             },
           ],
         }}

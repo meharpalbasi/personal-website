@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/react';
 import 'focus-visible';
 import { ThemeProvider } from 'next-themes';
 import { AppProps } from 'next/app';
@@ -40,7 +39,6 @@ export default function App({ Component, pageProps, router }: AppProps) {
             </main>
             <Footer />
           </div>
-          <Analytics />
         </div>
       </ThemeProvider>
     </>

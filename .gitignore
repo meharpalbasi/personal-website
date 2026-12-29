@@ -12,6 +12,7 @@
 # next.js
 /.next/
 /out/
+/.build-files/
 
 # production
 /build
@@ -37,3 +38,6 @@ yarn-error.log*
 
 # Contentlayer
 .contentlayer
+
+# wrangler
+.wrangler
