@@ -86,8 +86,8 @@ export const MyCurrentProjects: Project[] = [
       'A lineup and player impact platform backed by an automated NBA data pipeline, advanced metrics, RAPM, and static data publishing.',
     logo: NbaLineupLogo,
     link: {
-      label: 'nbalineup.vercel.app',
-      href: 'https://nbalineup.vercel.app/',
+      label: 'closingfive.com',
+      href: 'https://closingfive.com/',
     },
   },
   {
