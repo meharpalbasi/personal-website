@@ -2,10 +2,9 @@ import { ExternalLink } from '../components/ExternalLink';
 import { GitHubIcon } from '../components/icons/GitHubIcon';
 import { InstagramIcon } from '../components/icons/InstagramIcon';
 import { LinkedInIcon } from '../components/icons/LinkedInIcon';
+import CompareTheMarketLogo from '../images/logos/compare-the-market.png';
 import FieldTheoryLogo from '../images/logos/field-theory.svg';
 import FplAnalystLogo from '../images/logos/fpl-analyst.svg';
-import JetstreamLogo from '../images/logos/jetstream.png';
-import LondonleLogo from '../images/logos/londonle.png';
 import NbaLineupLogo from '../images/logos/nba-lineup.svg';
 import UkAiJobsLogo from '../images/logos/uk-ai-jobs.svg';
 import UkDataJobsLogo from '../images/logos/uk-data-jobs.png';
@@ -16,7 +15,7 @@ export const Name = 'Meharpal Basi';
 
 export const About = (
   <>
-    {`Data Analyst, just trying to create things,`}{' '}
+    {`Data Engineer, just trying to create things,`}{' '}
     <ExternalLink href="mailto:meharpalbasi45@gmail.com">send me an email.</ExternalLink>
   </>
 );
@@ -91,28 +90,6 @@ export const MyCurrentProjects: Project[] = [
       href: 'https://closingfive.com/',
     },
   },
-  {
-    title: 'Londonle',
-    techStack: ['Swift', 'SwiftUI', 'Python', 'TfL Open Data', 'RevenueCat'],
-    description:
-      'Five daily puzzles about London for iPhone, new every midnight and the same for everyone: name the station, find the fastest route, pin the landmark. In pre-release.',
-    logo: LondonleLogo,
-    link: {
-      label: 'londonle.meharpalbasi.com',
-      href: 'https://londonle.meharpalbasi.com',
-    },
-  },
-  {
-    title: 'Jetstream',
-    techStack: ['iOS', 'Live flight data', 'Generated audio'],
-    description:
-      'A focus app for iPhone and iPad that plays a generated airport tower frequency over lo-fi and cabin noise, with a radar of the live traffic around the airport. In pre-release.',
-    logo: JetstreamLogo,
-    link: {
-      label: 'Jetstream site',
-      href: 'https://meharpalbasi.github.io/jetstream-app/',
-    },
-  },
 ];
 
 export const MyPastProjects: Project[] = [
@@ -122,15 +99,9 @@ export const MyPastProjects: Project[] = [
     description:
       'Match reports and original football graphics for every Liverpool game, built from WhoScored, FotMob, and Understat data.',
     link: {
-      label: 'View on X',
+      label: '@LFCAnalytic',
       href: 'https://x.com/LFCAnalytic',
     },
-  },
-  {
-    title: 'Premier League Prediction Markets',
-    techStack: ['Next.js', 'FastAPI', 'Python', 'PostgreSQL', 'WebSockets'],
-    description:
-      'A football market terminal that compared Polymarket and Kalshi prices, tracking market history, signals, arbitrage, and closing-line performance.',
   },
   {
     title: 'NFL Interception Model',
@@ -169,16 +140,6 @@ export const MyPastProjects: Project[] = [
       'A prediction game for Premier League player outcomes with user accounts, picks, and season-long scoring.',
   },
   {
-    title: 'FPL Price Change Bot',
-    techStack: ['Python', 'Telegram API', 'GitHub Actions'],
-    description:
-      'A scheduled Telegram bot that posted overnight Fantasy Premier League price changes to a public channel.',
-    link: {
-      label: 'Open Telegram',
-      href: 'https://t.me/fplpricechanges',
-    },
-  },
-  {
     title: 'FBRef Data Pipeline',
     techStack: ['Python', 'Airflow', 'PostgreSQL'],
     description:
@@ -208,11 +169,18 @@ export const SocialMedia = [
 
 export const Work = [
   {
+    company: 'Compare the Market',
+    title: 'Data Engineer',
+    logo: CompareTheMarketLogo,
+    start: 'Jun 2025',
+    end: 'Now',
+  },
+  {
     company: 'LHV Bank',
     title: 'Data Analyst',
     logo: LHVLogo,
     start: 'Feb 2023',
-    end: 'Now',
+    end: 'Jun 2025',
   },
   {
     company: 'Penta Group',

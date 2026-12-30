@@ -71,7 +71,7 @@ export default function AboutMe() {
             <Section>
               <Section.Title as="h2">Work</Section.Title>
               <Section.Content>
-                I&apos;m a Data Analyst with over 3 years of experience. I started as an Insights Analyst, then transitioned to Data Analytics and I&apos;m mostly focused on
+                I&apos;m a Data Engineer at Compare the Market. I&apos;ve worked in data since 2022, first as an Insights Analyst, then as a Data Analyst, and I&apos;m mostly focused on
                 creating interactive data applications.
                 <br />
                 <br />Check out the Creating tab for what I have created!
