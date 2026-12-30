@@ -14,7 +14,7 @@ import { ogImage } from '../lib/ogImage';
 
 const seoTitle = 'Meharpal Basi';
 const seoDescription =
-  'Data Analyst based in London, England with a passion for creating data applications.';
+  'Data Engineer based in London, England with a passion for creating data applications.';
 
 type Props = {
   latestNotes: Note[];
@@ -25,8 +25,8 @@ export default function Home({ latestNotes }: Props) {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Meharpal Basi",
-    "jobTitle": "Data Analyst",
-    "description": "Data Analyst based in London, England with a passion for creating data applications",
+    "jobTitle": "Data Engineer",
+    "description": "Data Engineer based in London, England with a passion for creating data applications",
     "url": "https://www.meharpalbasi.com",
     "image": "https://www.meharpalbasi.com/assets/blog/authors/meharpal.jpeg",
     "sameAs": [
@@ -36,13 +36,14 @@ export default function Home({ latestNotes }: Props) {
     ],
     "worksFor": {
       "@type": "Organization",
-      "name": "LHV Bank"
+      "name": "Compare the Market"
     },
     "alumniOf": {
       "@type": "Organization",
       "name": "University of Warwick"
     },
     "knowsAbout": [
+      "Data Engineering",
       "Data Analysis",
       "Python",
       "Machine Learning",

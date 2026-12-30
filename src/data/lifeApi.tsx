@@ -2,10 +2,10 @@ import { ExternalLink } from '../components/ExternalLink';
 import { GitHubIcon } from '../components/icons/GitHubIcon';
 import { InstagramIcon } from '../components/icons/InstagramIcon';
 import { LinkedInIcon } from '../components/icons/LinkedInIcon';
+import CompareTheMarketLogo from '../images/logos/compare-the-market.png';
 import FieldTheoryLogo from '../images/logos/field-theory.svg';
 import FplAnalystLogo from '../images/logos/fpl-analyst.svg';
 import NbaLineupLogo from '../images/logos/nba-lineup.svg';
-import PredictionMarketsLogo from '../images/logos/pl-prediction-markets.svg';
 import UkAiJobsLogo from '../images/logos/uk-ai-jobs.svg';
 import UkDataJobsLogo from '../images/logos/uk-data-jobs.png';
 import LHVLogo from '../images/logos/uk-thumb-3.png';
@@ -15,7 +15,7 @@ export const Name = 'Meharpal Basi';
 
 export const About = (
   <>
-    {`Data Analyst, just trying to create things,`}{' '}
+    {`Data Engineer, just trying to create things,`}{' '}
     <ExternalLink href="mailto:meharpalbasi45@gmail.com">send me an email.</ExternalLink>
   </>
 );
@@ -60,18 +60,18 @@ export const MyCurrentProjects: Project[] = [
     title: 'Field Theory',
     techStack: ['Python', 'Polars', 'DuckDB', 'FastAPI', 'Next.js'],
     description:
-      'An NFL analytics platform covering EPA, CPOE, win probability, player value, power rankings, and situational splits across play-by-play data.',
+      'NFL analytics for every season since 1999: EPA, win probability, player WAR, team ratings, season simulations, and game predictions with a public backtest.',
     logo: FieldTheoryLogo,
     link: {
-      label: 'View source',
-      href: 'https://github.com/meharpalbasi/field-theory',
+      label: 'fieldtheorystats.com',
+      href: 'https://fieldtheorystats.com',
     },
   },
   {
     title: 'FPL Analyst',
-    techStack: ['Next.js', 'React Native', 'Python', 'dbt', 'FastAPI', 'xPoints'],
+    techStack: ['Next.js', 'Python', 'dbt', 'DuckDB', 'GitHub Actions', 'Cloudflare'],
     description:
-      'fplanaly.st and its mobile companion share an automated Python, dbt, and FastAPI pipeline plus an xPoints model. Together they power player research, squad analysis, fixture planning, price tracking, and transfer recommendations.',
+      'A free Fantasy Premier League site for expected points, player and squad analysis, fixture and transfer planning, and price predictions. A dbt pipeline refreshes it twice a day, and forecasts are graded in public after each gameweek.',
     logo: FplAnalystLogo,
     logoInset: true,
     link: {
@@ -80,30 +80,29 @@ export const MyCurrentProjects: Project[] = [
     },
   },
   {
-    title: 'NBA Lineup Analytics',
+    title: 'Closing 5',
     techStack: ['Python', 'Next.js', 'nba_api', 'RAPM', 'Data pipelines'],
     description:
-      'A lineup and player impact platform backed by an automated NBA data pipeline, advanced metrics, RAPM, and static data publishing.',
+      'NBA lineup and player impact analytics across ten seasons, built on possessions reconstructed from play-by-play. Its own impact metric, IPM, had the lowest prediction error in all 17 held-out tests.',
     logo: NbaLineupLogo,
     link: {
       label: 'closingfive.com',
       href: 'https://closingfive.com/',
     },
   },
-  {
-    title: 'Premier League Prediction Markets',
-    techStack: ['Next.js', 'FastAPI', 'Python', 'PostgreSQL', 'WebSockets'],
-    description:
-      'A live football market terminal comparing Polymarket and Kalshi prices, tracking market history, signals, arbitrage, and closing-line performance.',
-    logo: PredictionMarketsLogo,
-    link: {
-      label: 'Open app',
-      href: 'https://prediction-markets-football.vercel.app',
-    },
-  },
 ];
 
 export const MyPastProjects: Project[] = [
+  {
+    title: 'Liverpool FC Analytics',
+    techStack: ['Python', 'R', 'Web scraping', 'mplsoccer'],
+    description:
+      'Match reports and original football graphics for every Liverpool game, built from WhoScored, FotMob, and Understat data.',
+    link: {
+      label: '@LFCAnalytic',
+      href: 'https://x.com/LFCAnalytic',
+    },
+  },
   {
     title: 'NFL Interception Model',
     techStack: ['Python', 'scikit-learn', 'XGBoost'],
@@ -135,34 +134,10 @@ export const MyPastProjects: Project[] = [
     },
   },
   {
-    title: 'Liverpool FC Analytics',
-    techStack: ['Python', 'R', 'Web scraping', 'mplsoccer'],
-    description:
-      'Match reports and original football graphics built from data collected from WhoScored, FotMob, and SofaScore.',
-    link: {
-      label: 'View on X',
-      href: 'https://x.com/LFCAnalytic',
-    },
-  },
-  {
     title: 'Premier League Player Props',
     techStack: ['Next.js', 'Prisma', 'Auth.js', 'SQLite'],
     description:
       'A prediction game for Premier League player outcomes with user accounts, picks, and season-long scoring.',
-    link: {
-      label: 'View source',
-      href: 'https://github.com/meharpalbasi/premier_league_predictor',
-    },
-  },
-  {
-    title: 'FPL Price Change Bot',
-    techStack: ['Python', 'Telegram API', 'Railway'],
-    description:
-      'A scheduled Telegram bot that publishes daily Fantasy Premier League player price changes.',
-    link: {
-      label: 'Open Telegram',
-      href: 'https://web.telegram.org/a/#-1002392242605',
-    },
   },
   {
     title: 'FBRef Data Pipeline',
@@ -194,11 +169,18 @@ export const SocialMedia = [
 
 export const Work = [
   {
+    company: 'Compare the Market',
+    title: 'Data Engineer',
+    logo: CompareTheMarketLogo,
+    start: 'Jun 2025',
+    end: 'Now',
+  },
+  {
     company: 'LHV Bank',
     title: 'Data Analyst',
     logo: LHVLogo,
     start: 'Feb 2023',
-    end: 'Now',
+    end: 'Jun 2025',
   },
   {
     company: 'Penta Group',
