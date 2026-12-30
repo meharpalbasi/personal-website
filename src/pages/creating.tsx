@@ -52,10 +52,10 @@ export default function Creating() {
         </ul>
 
         <h2 className="mt-28 text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
-          Earlier work
+          Other work
         </h2>
         <p className="mt-2 max-w-2xl text-base">
-          Focused experiments that shaped the larger products above.
+          Models, tools, and experiments alongside the larger products above.
         </p>
         <ul role="list" className="mt-10 grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2">
           {MyPastProjects.map((project, index) => (
