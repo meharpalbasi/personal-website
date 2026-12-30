@@ -5,6 +5,7 @@ import { LinkedInIcon } from '../components/icons/LinkedInIcon';
 import CompareTheMarketLogo from '../images/logos/compare-the-market.png';
 import FieldTheoryLogo from '../images/logos/field-theory.svg';
 import FplAnalystLogo from '../images/logos/fpl-analyst.svg';
+import LfcAnalyticsLogo from '../images/logos/lfc-analytics.svg';
 import NbaLineupLogo from '../images/logos/nba-lineup.svg';
 import UkAiJobsLogo from '../images/logos/uk-ai-jobs.svg';
 import UkDataJobsLogo from '../images/logos/uk-data-jobs.png';
@@ -90,19 +91,20 @@ export const MyCurrentProjects: Project[] = [
       href: 'https://closingfive.com/',
     },
   },
-];
-
-export const MyPastProjects: Project[] = [
   {
     title: 'Liverpool FC Analytics',
     techStack: ['Python', 'R', 'Web scraping', 'mplsoccer'],
     description:
       'Match reports and original football graphics for every Liverpool game, built from WhoScored, FotMob, and Understat data.',
+    logo: LfcAnalyticsLogo,
     link: {
       label: '@LFCAnalytic',
       href: 'https://x.com/LFCAnalytic',
     },
   },
+];
+
+export const MyPastProjects: Project[] = [
   {
     title: 'NFL Interception Model',
     techStack: ['Python', 'scikit-learn', 'XGBoost'],
