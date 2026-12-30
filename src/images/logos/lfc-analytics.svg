@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Pass-network mark in the red the Liverpool charts use. -->
+  <rect width="64" height="64" rx="14" fill="#D81E05"/>
+  <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+    <path d="M16 45L29 31" stroke-width="4"/>
+    <path d="M29 31L48 17" stroke-width="4"/>
+    <path d="M29 31L46 44" stroke-width="2.5" stroke-opacity="0.6"/>
+    <path d="M48 17L46 44" stroke-width="2.5" stroke-opacity="0.6"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="16" cy="45" r="5"/>
+    <circle cx="29" cy="31" r="7"/>
+    <circle cx="48" cy="17" r="6"/>
+    <circle cx="46" cy="44" r="4.5"/>
+  </g>
+</svg>
